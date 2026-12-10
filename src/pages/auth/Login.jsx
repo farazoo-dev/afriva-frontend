@@ -78,9 +78,10 @@ export default function Login() {
               </div>
 
               <div className="mt-2 flex justify-end">
-                <a href="#forgot-password" className="text-[11px] text-[#333] hover:text-afriva">
+                {/* UPDATED THIS TO A LINK */}
+                <Link to="/forgot-password" className="text-[11px] text-[#333] hover:text-afriva">
                   Forgot Password?
-                </a>
+                </Link>
               </div>
 
               <button
@@ -99,7 +100,6 @@ export default function Login() {
 
             <p className="mt-8 text-center text-[12px] text-[#777]">
               Don’t have an account?{' '}
-              {/* CHANGED THIS TO LINK */}
               <Link to="/signup" className="font-medium text-[#333] hover:text-afriva">
                 Sign up
               </Link>
