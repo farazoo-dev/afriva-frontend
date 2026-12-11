@@ -1,16 +1,34 @@
 import React, { useState } from 'react';
 import { Eye, EyeOff } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
+import { loginRequest } from '../../api/auth'; // <-- THIS WAS MISSING
 
 export default function Login() {
   const [showPassword, setShowPassword] = useState(false);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [message, setMessage] = useState('');
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
+  const navigate = useNavigate();
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault();
-    setMessage('Login form submitted. Connect this form to your authentication API.');
+    setError('');
+    setLoading(true);
+
+    try {
+      const data = await loginRequest(email, password);
+
+      // token ka naam backend response pe depend karta hai
+      const token = data.token || data.access_token || data.data?.token || data.data?.access_token;
+      if (token) localStorage.setItem('token', token);
+
+      navigate('/home');
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setLoading(false);
+    }
   }
 
   return (
@@ -78,7 +96,6 @@ export default function Login() {
               </div>
 
               <div className="mt-2 flex justify-end">
-                {/* UPDATED THIS TO A LINK */}
                 <Link to="/forgot-password" className="text-[11px] text-[#333] hover:text-afriva">
                   Forgot Password?
                 </Link>
@@ -86,14 +103,15 @@ export default function Login() {
 
               <button
                 type="submit"
-                className="mt-6 h-[44px] w-full rounded-[5px] bg-afriva text-[13px] font-medium text-white shadow-button transition hover:bg-[#7db536] focus:outline-none focus:ring-2 focus:ring-afriva focus:ring-offset-2"
+                disabled={loading}
+                className="mt-6 h-[44px] w-full rounded-[5px] bg-afriva text-[13px] font-medium text-white shadow-button transition hover:bg-[#7db536] focus:outline-none focus:ring-2 focus:ring-afriva focus:ring-offset-2 disabled:opacity-60"
               >
-                Log In
+                {loading ? 'Logging in...' : 'Log In'}
               </button>
 
-              {message && (
-                <p role="status" className="mt-3 rounded-md bg-[#f2f8e9] p-3 text-xs text-[#527d25]">
-                  {message}
+              {error && (
+                <p role="alert" className="mt-3 rounded-md bg-red-50 p-3 text-xs text-red-600">
+                  {error}
                 </p>
               )}
             </form>

@@ -10,12 +10,19 @@ import CheckEmail from './pages/auth/CheckEmail';
 import ChoosePassword from './pages/auth/ChoosePassword';
 import PasswordSuccess from './pages/auth/PasswordSuccess';
 import Homepage from './pages/Homepage';
-import Notifications from './pages/Notifications'; // <-- NEW IMPORT
+import Notifications from './pages/Notifications';
+import WriteReview from './pages/reviews/WriteReview';
+import ProductDetail from './pages/product/ProductDetail';
+import Shop from './pages/shop/Shop';
+import Cart from './pages/cart/Cart';
+import Checkout from './pages/cart/Checkout';
+import Wishlist from './pages/wishlist/Wishlist';
+import Profile from './pages/profile/Profile'; // <-- NEW IMPORT
 
 function App() {
   return (
     <Routes>
-      <Route path="/" element={<Homepage />} /> {/* I changed this so Homepage is the default now */}
+      <Route path="/" element={<Homepage />} />
       <Route path="/signup" element={<Signup />} />
       <Route path="/login" element={<Login />} />
       <Route path="/verify" element={<EmailVerify />} />
@@ -27,7 +34,14 @@ function App() {
       <Route path="/choose-password" element={<ChoosePassword />} />
       <Route path="/password-success" element={<PasswordSuccess />} />
       <Route path="/home" element={<Homepage />} />
-      <Route path="/notifications" element={<Notifications />} /> {/* <-- NEW ROUTE */}
+      <Route path="/notifications" element={<Notifications />} />
+      <Route path="/write-review" element={<WriteReview />} />
+      <Route path="/product" element={<ProductDetail />} />
+      <Route path="/shop" element={<Shop />} />
+      <Route path="/cart" element={<Cart />} />
+      <Route path="/checkout" element={<Checkout />} />
+      <Route path="/wishlist" element={<Wishlist />} />
+      <Route path="/profile" element={<Profile />} /> {/* <-- NEW ROUTE */}
     </Routes>
   );
 }
