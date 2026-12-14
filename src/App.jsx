@@ -17,7 +17,12 @@ import Shop from './pages/shop/Shop';
 import Cart from './pages/cart/Cart';
 import Checkout from './pages/cart/Checkout';
 import Wishlist from './pages/wishlist/Wishlist';
-import Profile from './pages/profile/Profile'; // <-- NEW IMPORT
+import Profile from './pages/profile/Profile';
+import Terms from './pages/legal/Terms';
+import FAQs from './pages/legal/FAQs';
+import Privacy from './pages/legal/Privacy';
+import ReturnPolicy from './pages/legal/ReturnPolicy';
+import BrandsPage from './pages/brands/BrandsPage';
 
 function App() {
   return (
@@ -41,7 +46,12 @@ function App() {
       <Route path="/cart" element={<Cart />} />
       <Route path="/checkout" element={<Checkout />} />
       <Route path="/wishlist" element={<Wishlist />} />
-      <Route path="/profile" element={<Profile />} /> {/* <-- NEW ROUTE */}
+      <Route path="/profile" element={<Profile />} />
+      <Route path="/terms" element={<Terms />} />
+      <Route path="/faqs" element={<FAQs />} />
+      <Route path="/privacy" element={<Privacy />} />
+      <Route path="/return-policy" element={<ReturnPolicy />} />
+      <Route path="/brands" element={<BrandsPage />} />
     </Routes>
   );
 }
