@@ -39,7 +39,7 @@ const Notifications = () => {
             <div className="w-12 h-12 bg-white rounded-md flex-shrink-0 overflow-hidden border border-gray-100 p-1">
               {/* Replace this src with your t-shirt image if you have one */}
               <img 
-                src="/images/tshirt-tape.png" 
+                src="/images/tshirt-tape.webp.png" 
                 alt="Product" 
                 className="w-full h-full object-contain"
               />
